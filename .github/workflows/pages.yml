@@ -1,0 +1,81 @@
+name: pages
+
+# Publishes docs/ to GitHub Pages (hamidah.me/procgrep).
+#
+# The only difference from serving docs/ directly is the inject step: it splices
+# the repository secret SITE_HEAD_SNIPPET into the <head> of every page at build
+# time, so site-instrumentation markup stays out of the source tree. The secret
+# is optional -- with it unset (forks, or if it is removed) the step is a no-op
+# and the published site is byte-identical to docs/.
+#
+# One-time setup:
+#   1. gh secret set SITE_HEAD_SNIPPET --repo hamidahoderinwale/procgrep < snippet.html
+#   2. Settings -> Pages -> Source: "GitHub Actions" (replaces the legacy
+#      deploy-from-main/docs build; until this is switched, this workflow's
+#      deploy step fails and the live site keeps serving docs/ verbatim).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: build and deploy docs/
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: inject head snippet
+        env:
+          SITE_HEAD_SNIPPET: ${{ secrets.SITE_HEAD_SNIPPET }}
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+
+          snippet = os.environ.get("SITE_HEAD_SNIPPET", "").strip()
+          if not snippet:
+              print("SITE_HEAD_SNIPPET unset; publishing docs/ unmodified")
+              raise SystemExit(0)
+
+          marker = "<!--site-head-->"
+          block = f"{marker}\n{snippet}\n"
+          for path in sorted(pathlib.Path("docs").rglob("*.html")):
+              html = path.read_text(encoding="utf-8")
+              if marker in html:
+                  print(f"skip {path} (already injected)")
+                  continue
+              head_close = html.lower().find("</head>")
+              if head_close == -1:
+                  print(f"skip {path} (no </head>)")
+                  continue
+              path.write_text(
+                  html[:head_close] + block + html[head_close:], encoding="utf-8"
+              )
+              print(f"injected {path}")
+          PY
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
