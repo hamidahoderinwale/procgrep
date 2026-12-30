@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/css/theme.css">
 <style>
-:root{--serif:'Instrument Sans',Arial,sans-serif;
+:root{--serif:'Overused Grotesk','Helvetica Neue',Arial,sans-serif;
 --mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -62,7 +62,6 @@ body.navhidden{padding-left:0}
 body.navhidden .navshow{display:block}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(252,252,251,.85);backdrop-filter:saturate(140%) blur(8px);
 font-family:var(--mono);font-size:13px;border-bottom:1px solid var(--rule)}
-.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--copper);z-index:40;transition:width .1s linear}
 .topbar .in{max-width:1080px;margin:0 auto;padding:10px 32px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .topbar .mark{font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:9px;letter-spacing:.01em}
 .topbar .mark::before{content:"";width:8px;height:8px;background:var(--copper);border-radius:1px}
@@ -266,7 +265,6 @@ details.anatomy .codecard{margin:14px 18px}
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="assets/js/charts.js"></script>
 </head><body>
-<div class="progress" id="progress"></div>
 <nav class="gnav">
   <div class="gtop"><a class="gmark" href="index.html">procgrep</a><button class="navtoggle" onclick="toggleNav()" title="hide nav" aria-label="hide nav">«</button></div>
   <a class="toolentry" href="explorer/">explorer →</a>
@@ -2147,10 +2145,6 @@ Zhang, Ruixiang, Richard He Bai, Huangjie Zheng, Navdeep Jaitly, Ronan Collobert
   });
 });</script>
 <script>
-(function(){const p=document.getElementById('progress');
-function upd(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-p.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 // Live reading-position indicator in the topbar. Mirrors the TOC numbering so
 // the current section is always legible; hidden over the hero and on narrow
 // screens. Reads each section's own heading rather than a hardcoded list.
