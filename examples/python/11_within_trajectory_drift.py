@@ -212,9 +212,7 @@ def main() -> None:
     for train_idx, test_idx in LeaveOneGroupOut().split(x, labels, group_arr):
         if len(set(labels[train_idx])) < 2:
             continue
-        clf = LogisticRegression(
-            C=1.0, solver="lbfgs", max_iter=2000, random_state=args.seed
-        )
+        clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=2000, random_state=args.seed)
         clf.fit(x[train_idx], labels[train_idx])
         preds = clf.predict(x[test_idx])
         accs.append(float(np.mean(preds == labels[test_idx])))
