@@ -2,6 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>procgrep · grep for agent traces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yarndings+12&display=swap">
+<!-- Shell shared with hamidah.me: theme.js, site.css and site.js live in the site repo. -->
+<script src="/theme.js?v=2027-01-01"></script>
+<link rel="stylesheet" href="/site.css?v=2027-01-01">
 <link rel="stylesheet" href="../assets/css/theme.css">
 <style>
 :root{--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
@@ -132,7 +138,84 @@ body.corpus-sess .cgroup[data-c="eval"]{display:none}
   .barbg{width:84px}.mix{width:120px}.rlab{width:92px}.qhmodel{min-width:74px}
   #q{font-size:16px}
 }
+/* hamidah.me shell. The card, type, colours, nav, link rail and colour scheme
+   come from the site's site.css, theme.js and site.js; the rules below fit the
+   tool to them. The card is wider than the site's reading column because the
+   page is tables and charts. The mono stays for patterns, chips and the query
+   box; the data colours in theme.css are left alone. */
+:root{--olive:var(--muted);--card:min(1080px,100vw - 20px);
+  --rule:color-mix(in srgb,var(--ink) 14%,transparent);
+  --shade:color-mix(in srgb,var(--ink) 6%,transparent)}
+@media(min-width:62.01em){:root{--card:min(1080px,100vw - 300px)}}
+@media(min-width:80em){:root{--card:min(1080px,100vw - 440px)}}
+body{box-sizing:border-box;font-family:var(--font-sans);font-size:.9rem;line-height:1.5;
+  background-color:var(--paper);max-width:var(--card);margin:clamp(10px,5vh,56px) auto;
+  padding:clamp(20px,4vw,40px);border:2px solid var(--ink);overflow-wrap:anywhere}
+@media(min-width:62.01em){body{--rail-shift:72px;margin-left:calc(50% - var(--card) / 2 - var(--rail-shift))}}
+nav.top span,nav.rail span{margin-left:0;cursor:inherit}
+nav.top{font-size:.9rem}
+.wrap{max-width:none;margin:0;padding:0}
+h1{font-family:var(--font-sans);font-size:1.45rem;line-height:1.25;letter-spacing:0;margin:0 0 .4em}
+.sub,.note{font-size:1rem}
+a.plain,.back,.detail a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+a.plain:hover,.back:hover,.detail a:hover,.idcell:hover,.qhit:hover{color:var(--link-hover)}
+.speed{color:var(--accent)}
+.mark::before{background:var(--accent)}
+.chip.fmt,.chip.gap{border-color:var(--accent);color:var(--accent);background:transparent}
+.chip.fmt.on{background:var(--accent);color:var(--on-accent)}
+.chip,.bcard,.more,.cswitch,.qbar .qk,.atom,.legend span i,.spinemini i,.blogo,.bmono{border-radius:0}
+.chip.un,.bcard.on,tr.clk:hover td,.detail,.grouphdr td{background:var(--shade)}
+.bcard,.qbar,.cswitch button,input,select{background:transparent;color:var(--ink)}
+.cswitch button.on{background:var(--ink);color:var(--paper)}
+select,.more,.cswitch button{font-family:var(--font-sans)}
+.eyebrow{text-transform:none;letter-spacing:.04em;font-size:.85rem;font-weight:600}
+/* cells and chips that carry their own light fill keep dark text in both schemes */
+td[style*="background"],span[style*="background:#"],.atom{color-scheme:light}
+td[style*="background"]{color:#1c1c1e}
+/* tool menu: in the left gutter on wide screens, a row at the top of the card otherwise */
+.railnav{background:transparent;padding:0;overflow:visible;z-index:3}
+.railnav .surf{background:var(--shade);border-radius:0}
+.railnav .surf a,.railnav .surf button,.railnav .ritem,.railnav .railfoot a{border-radius:0;font-family:var(--font-sans)}
+.railnav .surf .on,.railnav .surf a:hover{background:var(--ink);color:var(--paper)}
+.railnav .ritem{color:var(--muted);font-weight:500;font-size:.85rem}
+.railnav .ritem:hover{background:transparent;color:var(--link-hover)}
+.railnav .ritem.act{background:transparent;color:var(--accent)}
+.railnav #sesslist .sessitem.act .smeta{color:var(--accent)}
+.railnav .railfoot{border-top:0}
+.railnav .railfoot a:hover{background:transparent;color:var(--link-hover)}
+@media(min-width:80em){
+  /* menu on the left, link rail on the right: the card sits centred between them */
+  body{--rail-shift:0px;margin-left:auto}
+  .railnav{position:fixed;top:calc(clamp(10px,5vh,56px) + clamp(20px,4vw,40px));bottom:22px;
+    left:calc(50% - var(--card) / 2 - var(--rail-shift,0px) - 18px);transform:translateX(-100%);width:184px}
+}
+@media(max-width:79.99em){
+  .railnav{position:static;transform:none;width:auto;height:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 16px}
+  .railnav .surf button{white-space:nowrap;flex:none;padding:6px 10px}
+  .railnav .mark{margin:0 8px 0 0}
+  .railnav .surf{margin:0 6px 0 0}
+  .railnav .ritem{display:inline-block;width:auto;padding:6px 9px;margin:0}
+  .railnav .railfoot{margin:0 0 0 auto;padding:0;flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+  .railnav .railfoot .meta{display:none}
+  .railnav #sesslist{flex-basis:100%}
+}
+@media(max-width:720px){.railnav{padding:0}.wrap{padding:0}}
 </style></head><body class="corpus-eval">
+<nav class="top" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/blog/blog.html">Posts</a>
+      <a href="/blog/readme.html">Read Me</a>
+      <a href="/blog/more.html">More</a>
+      <button class="theme" type="button" aria-label="Switch colour scheme"><svg class="sun" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="4" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/></svg><svg class="moon" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/></svg></button>
+    </nav>
+<nav class="rail" aria-label="Elsewhere">
+      <a href="https://scholar.google.com/citations?user=Q1pTD-wAAAAJ" target="_blank" rel="noopener" data-label="Scholar" aria-label="Google Scholar" title="Google Scholar"><span class="glyph has-logo" aria-hidden="true"><svg class="logo" viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span class="yarn">6</span></span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/scholar.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+      <a href="https://substack.com/@hamidahoderinwale" target="_blank" rel="noopener" data-label="Substack" aria-label="Substack" title="Substack"><span class="glyph has-logo" aria-hidden="true"><svg class="logo" viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span class="yarn">f</span></span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/substack.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+      <a href="https://github.com/hamidahoderinwale" target="_blank" rel="noopener" data-label="GitHub" aria-label="GitHub" title="GitHub"><span class="glyph has-logo" aria-hidden="true"><svg class="logo" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="yarn">x</span></span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/github.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+      <a href="https://curius.app/hamidah-oderinwale" target="_blank" rel="noopener" data-label="Curius" aria-label="Curius" title="Curius"><span class="glyph has-logo" aria-hidden="true"><svg class="logo" viewBox="0 0 24 24"><rect x="5" y="4.5" width="18.5" height="18.5" rx="4.5" fill="currentColor" opacity=".4"/><rect x="1.25" y="1.25" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span class="yarn">y</span></span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/curius.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+      <a href="https://twitter.com/didaoh" target="_blank" rel="noopener" data-label="Twitter" aria-label="Twitter" title="Twitter"><span class="glyph has-logo" aria-hidden="true"><svg class="logo" viewBox="0 0 24 24" fill="currentColor"><path d="M21.543 7.104c.015.211.015.423.015.636 0 6.507-4.954 14.01-14.01 14.01v-.003A13.94 13.94 0 0 1 0 19.539a9.88 9.88 0 0 0 7.287-2.041 4.93 4.93 0 0 1-4.6-3.42 4.916 4.916 0 0 0 2.223-.084A4.926 4.926 0 0 1 .96 9.167v-.062a4.887 4.887 0 0 0 2.235.616A4.928 4.928 0 0 1 1.67 3.148 13.98 13.98 0 0 0 11.82 8.292a4.929 4.929 0 0 1 8.39-4.49 9.868 9.868 0 0 0 3.128-1.196 4.941 4.941 0 0 1-2.165 2.724A9.828 9.828 0 0 0 24 4.555a10.019 10.019 0 0 1-2.457 2.549z"/></svg><span class="yarn">L</span></span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/twitter.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+      <a href="/procgrep/" data-label="procgrep" aria-label="procgrep" title="procgrep"><span class="glyph" aria-hidden="true">n</span><span class="label"></span><span class="thumb" aria-hidden="true"><img src="/thumbs/procgrep.jpg" alt="" loading="lazy" width="320" height="200"></span></a>
+    </nav>
 <nav class="railnav">
   <a class="mark" href="../index.html">procgrep</a>
   <div class="surf">
@@ -695,4 +778,5 @@ const _h=location.hash.replace('#','');
 if(['why','browse','curate','permodel','query'].includes(_h))show(_h);
 else if(location.hash.startsWith('#ds=')){const [id,q]=location.hash.slice(4).split('&q=');
   const did=decodeURIComponent(id);if(PROF[did]){CURDS=did;show('query');if(q)runQ(null,q);}}
-</script></body></html>
+</script><script src="/site.js?v=2027-01-01"></script>
+</body></html>
