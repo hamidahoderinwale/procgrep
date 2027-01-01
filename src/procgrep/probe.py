@@ -118,9 +118,10 @@ def _default_classifier(seed: int) -> LogisticRegression:
 
     Sklearn 1.7 removed ``multi_class``; the solver auto-selects
     multinomial behavior when there are more than two classes.
+    Sklearn 1.10 removed ``penalty``; L2 is the default in every
+    supported version, so it is left unset.
     """
     return LogisticRegression(
-        penalty="l2",
         C=1.0,
         solver="lbfgs",
         max_iter=1000,

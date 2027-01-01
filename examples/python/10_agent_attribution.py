@@ -58,9 +58,7 @@ from procgrep import (
 )
 from procgrep.io import read_jsonl
 
-# sklearn >= 1.8 emits a FutureWarning for `penalty=`; the keyword is still
-# valid and used throughout `procgrep.probe`. Silence the demo script's
-# output so the table is readable.
+# Silence sklearn FutureWarnings so the demo script's table stays readable.
 warnings.filterwarnings("ignore", category=FutureWarning, module=r"sklearn\..*")
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -115,9 +113,7 @@ def evaluate_logo(
             # Classifier requires at least two classes in the training fold.
             continue
         held_out = groups[test_idx[0]]
-        clf = LogisticRegression(
-            penalty="l2", C=1.0, solver="lbfgs", max_iter=2000, random_state=seed
-        )
+        clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=2000, random_state=seed)
         clf.fit(x[train_idx], labels[train_idx])
         predictions = clf.predict(x[test_idx])
         acc = float(np.mean(predictions == labels[test_idx]))
