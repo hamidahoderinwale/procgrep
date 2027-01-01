@@ -818,13 +818,12 @@ def main() -> None:
 <div class="hero">
   <h1>{html.escape(TITLE)}</h1>
   <div class="sub">{html.escape(SUBTITLE)}</div>
-  <div class="byline"><span>{html.escape(AUTHOR)}</span>
+  <div class="byline">
     <a href="https://arxiv.org/abs/2606.16988">Paper on arXiv ↗</a>
     <a href="https://github.com/hamidahoderinwale/procgrep">ProcGrep on GitHub ↗</a></div>
 </div>
 
-<div class="abstract"><p>{abstract}</p>
-<p class="avail">ProcGrep is available at <a href="https://github.com/hamidahoderinwale/procgrep">https://github.com/hamidahoderinwale/procgrep</a>.</p></div>
+<div class="abstract"><p>{abstract}</p></div>
 <details class="cite" id="cite">
 <summary>Cite this work</summary>
 <div class="cite-panel" role="region" aria-labelledby="cite-title">
