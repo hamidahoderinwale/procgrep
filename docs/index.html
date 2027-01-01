@@ -317,9 +317,36 @@ article .tcolorbox,article code,.praw,.preuse{background:var(--shade);border-rad
 .cite-panel{border:2px solid var(--ink);box-shadow:none}
 .term .tip{border-radius:0}
 .term .tip-src a{color:var(--paper)}
+/* Blog-post layout, as hamidah.me posts and the spatial-reasoning page: one
+   687px card, the site nav at its top, the section list as a rail to its
+   left, and the pair centred (rail 180 + gap 24 + card 687 = 891). Blocks
+   that used to run wide or sit in the right margin now fit the column;
+   margin citations are dropped, as they already were on narrow screens (the
+   in-text citation still links to References). */
+:root{--card:687px;--inset:clamp(20px,4vw,40px)}
+body,body.navhidden{max-width:min(var(--card),100vw - 20px);margin:var(--pad) auto;padding:0}
+nav.top{display:flex;flex-wrap:wrap;gap:.35em 1.4em;padding:var(--inset) var(--inset) 0;font-size:.9rem;line-height:1.8}
+nav.top a{color:var(--olive);text-decoration:none}
+nav.top a:hover{color:var(--link-hover);text-decoration:underline}
+.hero,.abstract,.toc,article,.foot,.tipnote{max-width:none;padding-left:var(--inset);padding-right:var(--inset)}
+.hero{padding-top:1.75em}
+.hero h1{font-size:1.9rem;line-height:1.25}
+article{padding-bottom:var(--inset)}
+.showcase,.exfig{max-width:none;margin-left:var(--inset);margin-right:var(--inset)}
+.showcase{padding:14px}
+.sidenote{display:none}
+article table{display:block;max-width:100%;overflow-x:auto}
+article figure img,article iframe,article video{max-width:100%}
+.math.display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+pre{max-width:100%;overflow-x:auto}
+@media(min-width:961px){
+  body{margin-left:calc(50% - 241px)}
+  body.navhidden{margin-left:auto}
+  .gnav{left:calc(50% - 445px);width:180px;padding:calc(var(--pad) + var(--inset)) 0 22px}
+}
 @media(max-width:960px){
-  body,body.navhidden{margin:10px;padding-left:0}
-  .gnav{width:auto;padding:12px 16px}
+  body,body.navhidden{margin:10px auto}
+  .gnav{width:auto;padding:12px var(--inset) 0}
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -349,6 +376,12 @@ article .tcolorbox,article code,.praw,.preuse{background:var(--shade);border-rad
 </nav>
 <button class="navshow" onclick="toggleNav()" aria-label="show nav">☰ procgrep</button>
 
+<nav class="top" aria-label="Site">
+  <a href="/">Home</a>
+  <a href="/blog/blog.html">Posts</a>
+  <a href="/blog/readme.html">Read Me</a>
+  <a href="/blog/more.html">More</a>
+</nav>
 <div class="hero">
   <h1>Agent trajectories as programs</h1>
   <div class="sub">Fingerprinting and programming coding-agent behavior.</div>
