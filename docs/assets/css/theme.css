@@ -3,8 +3,8 @@
    panel's atom and outcome colors, its lighter rule shade) stay with the page
    that uses them and alias these where they match. */
 :root{
-  --paper:#fcfcfb;
-  --ink:#1a1917;
+  --paper:#F6F5F4;
+  --ink:#1c1c1e;
   --copper:#c04472;
   --blue:#2f6be0;
   --teal:#139d9a;
