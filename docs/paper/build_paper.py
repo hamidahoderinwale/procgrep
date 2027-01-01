@@ -323,7 +323,7 @@ DIST_JS = r"""
 STYLE = """
 :root{--paper:#fcfcfb;--ink:#1a1917;--rule:#c9c5bd;--copper:#c04472;--blue:#2f6be0;
 --teal:#139d9a;--olive:#5f5b54;--gray:#b7b1a7;
---serif:'Instrument Sans',Arial,sans-serif;
+--serif:'Overused Grotesk','Helvetica Neue',Arial,sans-serif;
 --mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
