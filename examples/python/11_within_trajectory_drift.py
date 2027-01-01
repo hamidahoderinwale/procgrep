@@ -213,7 +213,7 @@ def main() -> None:
         if len(set(labels[train_idx])) < 2:
             continue
         clf = LogisticRegression(
-            penalty="l2", C=1.0, solver="lbfgs", max_iter=2000, random_state=args.seed
+            C=1.0, solver="lbfgs", max_iter=2000, random_state=args.seed
         )
         clf.fit(x[train_idx], labels[train_idx])
         preds = clf.predict(x[test_idx])
