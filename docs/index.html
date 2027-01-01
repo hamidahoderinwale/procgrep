@@ -289,8 +289,7 @@ article table,.citation,.foot,.jtip,.jctl,.jbtn,.ftleg,.phead,.pdim,.term .tip,.
 .hero,.abstract,.toc,article,.foot,.tipnote{max-width:none;padding-left:0;padding-right:0}
 .hero{padding-top:0}
 .hero h1{font-size:1.9rem;line-height:1.25;letter-spacing:0}
-.hero .sub{font-size:1.1rem}
-.hero .byline{font-size:.9rem}
+.hero .sub{font-size:1.1rem;margin-bottom:0}
 .abstract p{font-size:1rem;line-height:1.5;color:var(--ink)}
 article{padding-top:10px;padding-bottom:0}
 article h1{font-size:1.9rem;line-height:1.25;letter-spacing:0;margin-top:64px}
@@ -335,6 +334,13 @@ details.anatomy{background:var(--paper)}
 .gnav .toolentry:hover{background:var(--link-hover);color:var(--paper)}
 .gnav .gfoot{border-top:0}
 .navtoggle,.navshow{display:none}
+/* The cite button floats only where it sits beside the card; on narrower
+   screens it would cover the text, so it joins the flow under the abstract. */
+@media(max-width:62em){
+  .cite{position:static;margin:14px 0 0}
+  .cite summary{display:inline-block}
+  .cite-panel{position:static;width:auto;max-height:none;margin-top:10px}
+}
 @media(min-width:80em){
   .gnav{position:fixed;top:calc(clamp(10px,5vh,56px) + clamp(20px,4vw,40px));bottom:22px;
     left:calc(50% - var(--card) / 2 - var(--rail-shift,0px) - 18px);transform:translateX(-100%);width:184px}
@@ -384,21 +390,18 @@ details.anatomy{background:var(--paper)}
     <a class="sec" href="#refs"><span class="n">★</span>References</a>
   </div>
   <div class="gfoot">
-    <span class="cur"><span class="ico"><span class="dot"></span></span>essay<span class="here">here</span></span>
     <a href="https://arxiv.org/abs/2606.16988"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1H4a1.6 1.6 0 0 0-1.6 1.6v10.8A1.6 1.6 0 0 0 4 15h8a1.6 1.6 0 0 0 1.6-1.6V5.5L9 1zm0 1.7L12.3 6H9V2.7zM5 8.4h6V9.6H5V8.4zm0 2.4h6V12H5v-1.2z"/></svg></span>arXiv<span class="ext">↗</span></a>
     <a href="https://github.com/hamidahoderinwale/procgrep"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.02-1.49-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span>github<span class="ext">↗</span></a>
-    <div class="meta">June 2026<br><span id="lastmod"></span></div>
+    <div class="meta">June 2026</div>
   </div>
 </nav>
 <button class="navshow" onclick="toggleNav()" aria-label="show nav">☰ procgrep</button>
 <div class="hero">
   <h1>Agent trajectories as programs</h1>
   <div class="sub">Fingerprinting and programming coding-agent behavior.</div>
-  <div class="byline"><span>Hamidah Oderinwale</span></div>
 </div>
 
-<div class="abstract" id="abstract"><p>Benchmark scores tell you what an agent got right; they do not tell you how it got there. In this work, we introduce methods for comparing agents procedurally in different contexts, where the model, tasks, and approaches vary. We compare ten agents and find that they are identifiable by their behavioral habits, which we define as <em>fingerprints</em>: a probe over these procedural signatures attributes an unseen trajectory to the correct agent at 85.7% accuracy on held-out tasks. We develop procedural representations for agent problem-solving procedures with an emergent vocabulary induction technique which is meant to be maximally compressive to avoid surface-level variation while being expressive enough to unveil the quirks of the models' patterns. We apply our framework to the software engineering evaluation dataset SWE-Bench to study the structural distinctness of agent trajectories and find that behavior is most similar between models from similar release periods and those that are distilled from one another (e.g., a distilled student model and its teacher have a Jensen-Shannon divergence of 0.25, about half the distance between other model pairs). As more models saturate evaluations, we believe that it will be important to probe model behavior along more holistic dimensions than success rates alone. We introduce <code>ProcGrep</code>, a library for auditing and evaluating agents for how they approach tasks at a procedural level given their traces in a top-down fashion. One application of ProcGrep is searching over past events. We show that ProcGrep outperforms LLMs on episodic search in both efficiency and accuracy, offering a deterministic, programmable approach to searching over traces. We believe this work has a range of applications to help developers work with and program coding agents, such as task-aware model routing, agent monitoring, and finer-grained cost analysis. <code>ProcGrep</code> is available at <a href="https://github.com/hamidahoderinwale/procgrep">https://github.com/hamidahoderinwale/procgrep</a>.</p>
-<p class="avail">ProcGrep is available at <a href="https://github.com/hamidahoderinwale/procgrep">https://github.com/hamidahoderinwale/procgrep</a>.</p></div>
+<div class="abstract" id="abstract"><p>Benchmark scores tell you what an agent got right; they do not tell you how it got there. In this work, we introduce methods for comparing agents procedurally in different contexts, where the model, tasks, and approaches vary. We compare ten agents and find that they are identifiable by their behavioral habits, which we define as <em>fingerprints</em>: a probe over these procedural signatures attributes an unseen trajectory to the correct agent at 85.7% accuracy on held-out tasks. We develop procedural representations for agent problem-solving procedures with an emergent vocabulary induction technique which is meant to be maximally compressive to avoid surface-level variation while being expressive enough to unveil the quirks of the models' patterns. We apply our framework to the software engineering evaluation dataset SWE-Bench to study the structural distinctness of agent trajectories and find that behavior is most similar between models from similar release periods and those that are distilled from one another (e.g., a distilled student model and its teacher have a Jensen-Shannon divergence of 0.25, about half the distance between other model pairs). As more models saturate evaluations, we believe that it will be important to probe model behavior along more holistic dimensions than success rates alone. We introduce <code>ProcGrep</code>, a library for auditing and evaluating agents for how they approach tasks at a procedural level given their traces in a top-down fashion. One application of ProcGrep is searching over past events. We show that ProcGrep outperforms LLMs on episodic search in both efficiency and accuracy, offering a deterministic, programmable approach to searching over traces. We believe this work has a range of applications to help developers work with and program coding agents, such as task-aware model routing, agent monitoring, and finer-grained cost analysis. <code>ProcGrep</code> is available at <a href="https://github.com/hamidahoderinwale/procgrep">https://github.com/hamidahoderinwale/procgrep</a>.</p></div>
 <details class="cite" id="cite">
 <summary>Cite this work</summary>
 <div class="cite-panel" role="region" aria-labelledby="cite-title">
@@ -2276,10 +2279,6 @@ function toggleNav(){document.body.classList.toggle('navhidden');}
     links.forEach((a,i)=>a.classList.toggle('here',i===cur));}
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 })();
-// Auto last-updated from the file's own Last-Modified, so it never needs hand-editing.
-(function(){const el=document.getElementById('lastmod');if(!el)return;
-  const d=new Date(document.lastModified);
-  if(!isNaN(d)) el.textContent='updated '+d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});})();
 // The native disclosure works without JavaScript; add dismissal and clipboard feedback.
 (function(){const box=document.getElementById('cite'),b=document.getElementById('cite-copy'),t=document.getElementById('cite-bib');if(!box||!b||!t)return;
   const trigger=box.querySelector('summary');
